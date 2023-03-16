@@ -1,17 +1,14 @@
 # Running code in the cloud
 There are generally three methods of running stuff in the cloud:
-* Cloud Run - Service
-
+* Cloud Run - Service  
   This is the most generic option. You supply it with an image for it to run. 
   Depending on the active use, cloud run automatically scales the amount of containers needed.
 
-* Cloud Run - Jobs 
-
+* Cloud Run - Jobs  
   A Cloud Run job starts and executes containers to completion. 
   This can be setup to run on a schedule. 
 
-* Cloud Run - Functions
-
+* Cloud Run - Functions  
   These are short-lived single endpoint services.
   They can be triggered through an HTTP request or by a Cloud Event.
 
@@ -19,8 +16,17 @@ There are generally three methods of running stuff in the cloud:
 ***
 ### Cloud SQL
 
+
+
 ### Cloud Functions
-In order to develop a (python) cloud function locally one must have install "functions_framework
+In order to develop a (python) cloud function locally one must have install the "functions_framework" pacakge. 
+See [this](https://github.com/GoogleCloudPlatform/functions-framework-python#quickstart-cloudevent-function) for information about how to write a cloud function.
 
+To deploys your function you must have the `gcloud cli` installed and connected to the aaulys project.  
+Then run the command `gcloud functions deploy <NAME> --gen2 --runtime=python310 --region=<REGION> --source=. --entry-point=<ENTRYPOINT_FUNCTION> --trigger-topic=<TRIGGER_TOPIC>`
+(`--trigger-topic=<TRIGGER_TOPIC>` can be omitted on redeployment) 
 
+To create a connection between your cloud function and the cloud SQL database, you must edit the function in the google cloud console at:  
+`https://console.cloud.google.com/run/deploy/<REGION>/<FUNCTION_NAME>?project=aaulys`
+and add the connection manually. 
 
