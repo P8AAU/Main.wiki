@@ -28,7 +28,7 @@ To deploy your function you must have the `gcloud cli` installed and connected t
 Then run the command `gcloud functions deploy <NAME> --gen2 --runtime=python310 --region=<REGION> --source=. --entry-point=<ENTRYPOINT_FUNCTION> --trigger-topic=<TRIGGER_TOPIC>`
 (`--trigger-topic=<TRIGGER_TOPIC>` can be omitted on redeployment) 
 
-To create a connection between your cloud function and the cloud SQL database, you must edit the function in the google cloud console at:  
+To use the cloud SQL database from the cloud function, you must edit the function in the google cloud console at:  
 `https://console.cloud.google.com/run/deploy/<REGION>/<FUNCTION_NAME>?project=aaulys`
-and add the connection manually. 
+and add the connection manually before a connection can be established. 
 
