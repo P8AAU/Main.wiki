@@ -15,7 +15,7 @@ There are generally three methods of running stuff in the cloud:
 
 ***
 ### Cloud SQL
-
+To connect to the cloud SQL database from your local environment follow the steps [here](https://cloud.google.com/sql/docs/postgres/connect-instance-auth-proxy)
 
 
 ### Cloud Functions
