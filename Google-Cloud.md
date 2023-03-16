@@ -22,7 +22,9 @@ There are generally three methods of running stuff in the cloud:
 In order to develop a (python) cloud function locally one must have install the "functions_framework" pacakge. 
 See [this](https://github.com/GoogleCloudPlatform/functions-framework-python#quickstart-cloudevent-function) for information about how to write a cloud function.
 
-To deploys your function you must have the `gcloud cli` installed and connected to the aaulys project.  
+Be aware that messages sent in a Pub/Sub queue are base64 encoded and must be decoded using `base64.b64decode(cloud_event.data["message"]["data"]).decode()`
+
+To deploy your function you must have the `gcloud cli` installed and connected to the aaulys project.  
 Then run the command `gcloud functions deploy <NAME> --gen2 --runtime=python310 --region=<REGION> --source=. --entry-point=<ENTRYPOINT_FUNCTION> --trigger-topic=<TRIGGER_TOPIC>`
 (`--trigger-topic=<TRIGGER_TOPIC>` can be omitted on redeployment) 
 
