@@ -20,7 +20,7 @@ To connect to the cloud SQL database from your local environment follow the step
 
 ### Cloud Functions
 In order to develop a (python) cloud function locally one must have install the "functions_framework" pacakge. 
-See [this](https://github.com/GoogleCloudPlatform/functions-framework-python#quickstart-cloudevent-function) for information about how to write a cloud function.
+See [this](https://github.com/GoogleCloudPlatform/functions-framework-python#quickstart-cloudevent-function) for information about how to write and run a cloud function locally.
 
 Be aware that messages sent in a Pub/Sub queue are base64 encoded and must be decoded using `base64.b64decode(cloud_event.data["message"]["data"]).decode()`
 
