@@ -20,4 +20,7 @@
 ### Log ind på google på din telefon
 1. Gå ind i settings
 2. Gå til account settings
-3. Tr
+3. Login med google
+
+### ???
+1. Profit
